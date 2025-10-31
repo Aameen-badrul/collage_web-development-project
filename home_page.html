@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Online Book Store - Home</title>
+
+<style>
+    /* ===== General Styles ===== */
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    /* ===== Top Navigation Bar ===== */
+    header {
+        background-color: #004d99;
+        color: white;
+        padding: 15px;
+        text-align: center;
+    }
+
+    header img {
+        width: 50px;
+        vertical-align: middle;
+        margin-right: 10px;
+    }
+
+    nav a {
+        color: yellow;
+        text-decoration: none;
+        margin: 0 15px;
+        font-weight: bold;
+    }
+
+    nav a:hover {
+        color: white;
+        text-decoration: underline;
+    }
+
+    /* ===== Layout using Flexbox ===== */
+    .container {
+        display: flex;
+        height: calc(100vh - 100px);
+    }
+
+    /* ===== Left Sidebar ===== */
+    .sidebar {
+        width: 20%;
+        background-color: #f0f8ff;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .sidebar a {
+        display: block;
+        padding: 10px;
+        text-decoration: none;
+        color: #004d99;
+        font-weight: bold;
+        text-align: center;
+        border-radius: 5px;
+    }
+
+    .sidebar a:hover {
+        background-color: #004d99;
+        color: white;
+    }
+
+    /* ===== Right Content Area ===== */
+    .content {
+        width: 80%;
+        padding: 20px;
+        background-color: white;
+        overflow-y: auto;
+    }
+
+    h2 {
+        color: #004d99;
+    }
+
+    footer {
+        background-color: #004d99;
+        color: white;
+        text-align: center;
+        padding: 10px;
+    }
+</style>
+</head>
+<body>
+
+<!-- ===== Top Section ===== -->
+<header>
+    <img src="https://www.w3schools.com/images/lamp.jpg" alt="Logo">
+    <span style="font-size: 24px; font-weight: bold;">Online Book Store</span><br>
+    <nav>
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#" onclick="showPage('login')">Login</a>
+        <a href="#" onclick="showPage('register')">Registration</a>
+        <a href="#" onclick="showPage('catalogue')">Catalogue</a>
+        <a href="#" onclick="showPage('cart')">Cart</a>
+    </nav>
+</header>
+
+<!-- ===== Main Layout ===== -->
+<div class="container">
+    <div class="sidebar">
+        <a href="#" onclick="showPage('cse')">CSE</a>
+        <a href="#" onclick="showPage('ece')">ECE</a>
+        <a href="#" onclick="showPage('eee')">EEE</a>
+        <a href="#" onclick="showPage('civil')">CIVIL</a>
+    </div>
+
+    <div class="content" id="mainContent">
+        <h2>Welcome to the Online Book Store</h2>
+        <p>
+            This website provides a catalogue of books for different engineering departments 
+            such as CSE, ECE, EEE, and CIVIL. You can browse books, add them to your cart, 
+            and register for your account to place orders.
+        </p>
+        <p>
+            Use the links in the top navigation to move between pages, 
+            and click the department names on the left to view their book catalogues.
+        </p>
+    </div>
+</div>
+
+<!-- ===== Footer ===== -->
+<footer>
+    © 2025 Online Book Store | All Rights Reserved
+</footer>
+
+<!-- ===== JavaScript for Page Switching ===== -->
+<script>
+function showPage(page) {
+    let content = document.getElementById("mainContent");
+
+    if (page === 'home') {
+        content.innerHTML = `
+            <h2>Welcome to the Online Book Store</h2>
+            <p>This website provides a catalogue of books for different engineering departments.</p>`;
+    }
+
+    else if (page === 'login') {
+        content.innerHTML = `
+            <h2>Login Page</h2>
+            <form>
+                <label>Username:</label><br>
+                <input type="text"><br><br>
+                <label>Password:</label><br>
+                <input type="password"><br><br>
+                <button>Login</button>
+            </form>`;
+    }
+
+    else if (page === 'register') {
+        content.innerHTML = `
+            <h2>Registration Page</h2>
+            <form>
+                <label>Name:</label><br>
+                <input type="text"><br><br>
+                <label>Email:</label><br>
+                <input type="email"><br><br>
+                <label>Password:</label><br>
+                <input type="password"><br><br>
+                <button>Register</button>
+            </form>`;
+    }
+
+    else if (page === 'catalogue') {
+        content.innerHTML = `
+            <h2>Book Catalogue</h2>
+            <ul>
+                <li><b>XML Bible</b> – Winston – $40.5</li>
+                <li><b>Java 2</b> – Watson – $35.5</li>
+                <li><b>HTML in 24 Hours</b> – Sam Peter – $5</li>
+            </ul>`;
+    }
+
+    else if (page === 'cart') {
+        content.innerHTML = `
+            <h2>Your Cart</h2>
+            <p>No items added yet.</p>`;
+    }
+
+    else if (page === 'cse') {
+        content.innerHTML = `
+            <h2>CSE Books</h2>
+            <ul>
+                <li><b>XML Bible</b> – Winston – $40.5</li>
+                <li><b>Java 2</b> – Watson – $35.5</li>
+            </ul>`;
+    }
+
+    else if (page === 'ece') {
+        content.innerHTML = `
+            <h2>ECE Books</h2>
+            <ul>
+                <li><b>AI</b> – S. Russel – $63</li>
+                <li><b>VLSI Design</b> – Douglas Perry – $48</li>
+            </ul>`;
+    }
+
+    else if (page === 'eee') {
+        content.innerHTML = `
+            <h2>EEE Books</h2>
+            <ul>
+                <li><b>Electrical Machines</b> – B.L. Theraja – $55</li>
+                <li><b>Control Systems</b> – Nagoor Kani – $45</li>
+            </ul>`;
+    }
+
+    else if (page === 'civil') {
+        content.innerHTML = `
+            <h2>CIVIL Books</h2>
+            <ul>
+                <li><b>Structural Analysis</b> – S. Ramamrutham – $50</li>
+                <li><b>Concrete Technology</b> – M.L. Gambhir – $42</li>
+            </ul>`;
+    }
+}
+</script>
+
+</body>
+</html>
